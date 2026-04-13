@@ -1,0 +1,96 @@
+#!/usr/bin/env bash
+
+clear
+
+# =========================
+# Config
+# =========================
+BOX_WIDTH= FiftyEight=58
+BOX_WIDTH=58
+
+# =========================
+# Helpers
+# =========================
+center_block() {
+  local term_width
+  term_width=$(tput cols)
+  local pad=$(( (term_width - BOX_WIDTH) / 2 ))
+  (( pad < 0 )) && pad=0
+  printf "%*s" "$pad" ""
+}
+
+print_box_line() {
+  center_block
+  echo "$1"
+}
+
+# =========================
+# Colors
+# =========================
+CYAN="\e[36m"
+GREEN="\e[32m"
+YELLOW="\e[33m"
+RESET="\e[0m"
+
+# =========================
+# Header box (centralizado)
+# =========================
+print_box_line "┌──────────────────────────────────┐"
+print_box_line "│        Hello, Gigabyte 👋        │"
+print_box_line "│   Welcome to your terminal HOME  │"
+print_box_line "└──────────────────────────────────┘"
+
+echo
+
+# =========================
+# ASCII Art (centralizado como bloco)
+# =========================
+center_block; echo "      /\_/\  "
+center_block; echo "     ( o.o ) "
+center_block; echo "      > ^ <  "
+
+echo
+
+# =========================
+# Info (ícones OK)
+# =========================
+center_block; echo -e "${GREEN}󰍹 User:${RESET} $USER"
+center_block; echo -e "${GREEN}󰍛 OS:${RESET} $(grep PRETTY_NAME /etc/os-release | cut -d= -f2 | tr -d '"')"
+center_block; echo -e "${GREEN}󰌢 WM:${RESET} ${XDG_CURRENT_DESKTOP:-unknown}"
+center_block; echo -e "${GREEN}󰋊 RAM:${RESET} $(free -h | awk '/Mem:/ {print $3 " / " $2}')"
+
+echo
+
+# =========================
+# Menu (ícones mantidos)
+# =========================
+center_block; echo -e "${YELLOW}Select an option:${RESET}"
+center_block; echo "  1) ⚙️  Configs (~/.config)"
+center_block; echo "  2) 📁 Projects"
+center_block; echo "  3) 📝 Neovim"
+center_block; echo "  4) 📊 Cmatrix"
+center_block; echo "  5) 🌱 Cbonsai"
+center_block; echo "  6) ❌ Exit"
+
+echo
+
+# =========================
+# Input (não centralizar)
+# =========================
+read -rp "➜ " choice
+
+case "$choice" in
+  1)
+    cd ~/.config || exit
+    exec "$SHELL"
+    ;;
+  2)
+    cd ~/Documentos/Projects 2>/dev/null || echo "Folder not found"
+    exec "$SHELL"
+    ;;
+  3) nvim ;;
+  4) cmatrix -b ;;
+  5) cbonsai -l ;;
+  6) clear ;;
+  *) echo "Invalid option" ;;
+esac

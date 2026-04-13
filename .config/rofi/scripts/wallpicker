@@ -1,0 +1,25 @@
+#!/bin/bash
+
+DIR="$HOME/Imagens/Wallpapers"
+
+SEL=$(find "$DIR" -type f \( -iname "*.jpg" -o -iname "*.png" -o -iname "*.jpeg" \) \
+| while read -r img; do
+    echo -en "$(basename "$img")\0icon\x1f$img\n"
+  done \
+| rofi -dmenu \
+    -i \
+    -show-icons \
+    -p "Wallpaper" \
+    -theme ~/.config/rofi/themes/style-2.rasi \
+    -theme-str 'window { width: 40%; }'
+)
+
+[ -z "$SEL" ] && exit
+
+swww img "$DIR/$SEL" \
+  --transition-type fade \
+  --transition-step 30 \
+  --transition-fps 60
+
+mkdir -p ~/.config/hypr/wallpaper_effects
+echo "$DIR/$SEL" > ~/.config/hypr/wallpaper_effects/.wallpaper_current
